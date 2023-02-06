@@ -94,7 +94,7 @@ JmGameExit();
 ```
 
 ## JMRun
-JMRun maps are similar to solo maps, but each player has an individual timer. This timer starts when the player passes a start line, and ends when the player passes a finish or leave line.
+JMRun maps are similar to solo maps, but each player has an individual timer. This timer starts when the player passes a start line, and ends when the player passes a finish or leave line. Examples of JMRun maps are `HYP04` and `NCJ05`.
 
 ### Initialisation
 Same as solo maps, but call `JmGameInitJMRun` instead:
@@ -117,7 +117,7 @@ Script "Start Line" (void) {
 To stop the timer for the current player without saving their time, use `JmGameLeaveLine`.
 
 ```c
-Script "Start Line" (void) {
+Script "Leave Line" (void) {
     JmGameLeaveLine();
 }
 ```
