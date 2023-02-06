@@ -12,6 +12,7 @@ To use JumpMaze scripts, insert this at the top of your map's scripts, after `#i
 If using Doom Builder (or one of its derivatives), ensure you have the jm_core PK3 loaded as a map resource.
 
 ## Solo maps
+Solo maps are the traditional Jumpmaze map: the timer starts then the map opens, and players set times when they reach the finish line.
 
 ### Initialisation
 In your OPEN script:
@@ -66,6 +67,7 @@ Script "Respawn" RESPAWN {
 ```
 
 ## Team maps
+Unlike solo maps, which use a finish line, team maps use points. Points are added when specific goals are acheived on the map. When the number of points added reaches the total number of points on the map, the time is set. This makes team mode a good fit for team-oriented or non-linear maps.
 
 ### Initialisation
 This must be called in an OPEN script.
@@ -84,7 +86,7 @@ JmGameAddPoint();
 ```
 in an ACS script. Ensure that anything that activates this script is not repeatable, otherwise people will be able to instantly set records by just spamming that point!
 
-Team maps do not have finish lines per se, but the map is completed when the number of points added reaches the number passed to `JmGameInitTeam`.
+When a point is added, the name of the player who activated it is displayed, alongside the number of points they added. Team maps do not have finish lines per se, but the map is completed when the number of points added reaches the number passed to `JmGameInitTeam`.
 
 ### Exit
 In a script triggered by your exit switch:
@@ -108,40 +110,35 @@ JmGameRun();
 To start the timer for a given player, use `JmGameStartLine`.
 
 ```c
-Script "Start Line" (void) {
-    JmGameStartLine(PlayerNumber());
-}
+JmGameStartLine(PlayerNumber());
 ```
 
 ### Leave Line
 To stop the timer for the current player without saving their time, use `JmGameLeaveLine`.
 
 ```c
-Script "Leave Line" (void) {
-    JmGameLeaveLine();
-}
+JmGameLeaveLine();
 ```
 
 ### Finish line
 The finish line stops the player timer, and similar to solo will add them to the high score list and possibly save a player's personal best and map's world record. A player can start their timer again by passing the start line.
 
 ```c
-Script "Finish Line" (void) {
-    JmGameFinishLine();
-}
+JmGameFinishLine();
 ```
 
 ### Exiting
 There are multiple ways to exit in JMRun maps.
 
 #### Countdown and leaderboard
-This method starts a countdown of a specified time, after which a leaderboard is displayed, then the map exits.
+This method starts a countdown of a specified time, after which a leaderboard is displayed, then the map exits. The countdown replaces the timer in the bottom right.
 
 To use this, execute script `909`, passing the duration of the countdown in minutes as the first argument.
 
+An example, which also prints a warning to all players when activated:
 ```c
 Script "Exit" (void) {
-    Print(n: 0, s: " activated the exit! The map will exit in 1 minute.");
+    PrintBold(n: 0, s: " activated the exit! The map will exit in 1 minute.");
     ACS_Execute(909, 0, 1);
 }
 ```
@@ -149,7 +146,7 @@ Script "Exit" (void) {
 #### Leaderboard
 This method displays the leaderboard, and exits after.
 
-To use this, simply call script `921`.
+To use this, simply call script `921` with no arguments.
 
 #### Regular exit
 You can also use `JmGameExit()` as usual to immediately exit without a countdown or leaderboard.
