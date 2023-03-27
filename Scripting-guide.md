@@ -1,5 +1,3 @@
-Solo maps are your typical Jumpmaze maps: linear, and players are timed from the start of the map until they reach a finish line.
-
 ## `#import`s
 To use JumpMaze scripts, insert this at the top of your map's scripts, after `#include "zcommon.acs"`:
 
