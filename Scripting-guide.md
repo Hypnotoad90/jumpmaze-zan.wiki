@@ -148,3 +148,13 @@ To use this, simply call script `921` with no arguments.
 
 #### Regular exit
 You can also use `JmGameExit()` as usual to immediately exit without a countdown or leaderboard.
+
+## Init flags
+
+You can use init flags to control some behaviour of the game. Init flags are set with the function `JmGameSetInitFlags(flags)`, which must be called before `JmGameRun`. Combine multiple flags with a bitwise OR (the `|` operator).
+
+The following flags are available:
+* **`JMGF_MANUAL_TIMER`**  
+  Does not start the timer automatically when the map starts. Note that the countdown, if enabled, will still start the timer upon ending.
+* **`JMGF_MANUAL_COUNTDOWN`**  
+  Does not start the countdown immediately if enabled. Call `JmGameStartOpeningCountdown();` to start the countdown manually.#
